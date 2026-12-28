@@ -64,9 +64,10 @@
   }
 
   function partnerek(l) {
-    return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">' + l.map(function (p) {
-      return '<div style="background:#FFF8EC;border-radius:22px;overflow:hidden;color:#4A3A26">' +
-        kep(p.kep, 'width:100%;height:150px;object-fit:cover;display:block') +
+    // (egy-két partnernél se nyúljon szét; a kép – gyakran szöveges banner – teljes egészében látszik)
+    return '<div style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center">' + l.map(function (p) {
+      return '<div style="flex:1 1 300px;max-width:440px;background:#FFF8EC;border-radius:22px;overflow:hidden;color:#4A3A26">' +
+        kep(p.kep, 'width:100%;height:auto;display:block') +
         '<div style="padding:18px 20px"><b style="font-size:19px;color:#17695C">' + e(p.partner) + '</b>' +
         '<p style="margin:4px 0 8px;font-weight:700">' + e(p.ajanlat) + '</p>' +
         (p.leiras ? '<p style="font-size:15px;margin:0 0 8px">' + bek(p.leiras.length > 220 ? p.leiras.slice(0, 220) + '…' : p.leiras) + '</p>' : '') +
