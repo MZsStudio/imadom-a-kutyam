@@ -15,60 +15,60 @@
   function ezres(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   var gomb = 'display:inline-block;background:#F5B83D;color:#0F4F45;font-weight:800;padding:10px 18px;border-radius:40px;' +
     'text-decoration:none;margin:8px 8px 0 0';
-  var gomb2 = 'display:inline-block;border:2px solid #17695C;color:#17695C;font-weight:800;padding:8px 16px;border-radius:40px;' +
+  var gomb2 = 'display:inline-block;border:2px solid var(--ecim,#17695C);color:var(--ecim,#17695C);font-weight:800;padding:8px 16px;border-radius:40px;' +
     'text-decoration:none;margin:8px 8px 0 0';
 
   function celHtml(c) {
     if (!c) return '';
     var arany = Math.max(0, Math.min(1, c.allas / c.ertek));
-    return '<div style="background:#f3f8f6;border-radius:16px;padding:16px 18px;margin:14px 0">' +
-      '<b style="color:#0F4F45">🎯 Közös cél: ' + e(c.mondat) + '</b>' +
+    return '<div style="background:var(--efel,#f3f8f6);border-radius:16px;padding:16px 18px;margin:14px 0">' +
+      '<b style="color:var(--ecim,#0F4F45)">🎯 Közös cél: ' + e(c.mondat) + '</b>' +
       (c.felajanlas ? '<p style="margin:6px 0">Ha összejön, a Mancs&amp;Bajusz ' + e(c.felajanlas) +
         ' támogatást utal a menhelynek a saját nevében. 💚</p>' : '') +
-      '<div style="height:12px;background:#dfe9e6;border-radius:8px;overflow:hidden;margin:10px 0 6px">' +
+      '<div style="height:12px;background:var(--esav,#dfe9e6);border-radius:8px;overflow:hidden;margin:10px 0 6px">' +
       '<div style="height:100%;width:' + Math.round(arany * 100) + '%;background:#17695C"></div></div>' +
       '<span style="font-weight:700">' + ezres(c.allas) + ' / ' + ezres(c.ertek) + ' ' + e(c.egyseg) + ' · ' +
       Math.round(arany * 100) + '%</span>' +
-      (c.megvan ? '<p style="margin:6px 0;font-weight:700;color:#17695C">' +
+      (c.megvan ? '<p style="margin:6px 0;font-weight:700;color:var(--ecim,#17695C)">' +
         (c.atutalva ? '✅ A Mancs&amp;Bajusz átutalta a támogatást' + (c.atutalvaSzoveg ? ' (' + e(c.atutalvaSzoveg) + ')' : '') + '.'
           : '🎉 Megvan! Köszönjük mindenkinek.') + '</p>' : '') +
-      '<p style="margin:6px 0;font-size:14px;color:#56706b">A közös célhoz az appban, sétával járulhatsz hozzá.</p></div>';
+      '<p style="margin:6px 0;font-size:14px;color:var(--ehalv,#56706b)">A közös célhoz az appban, sétával járulhatsz hozzá.</p></div>';
   }
 
   function menhelyOldal(m) {
     if (!m) return '<p>Ebben a hónapban még nincs bemutatott menhely. Nézz vissza később!</p>';
     return kep(m.kep, 'width:100%;max-height:380px;object-fit:cover;border-radius:18px;margin-bottom:12px') +
       '<h2 style="margin-top:6px">' + e(m.nev) + '</h2>' +
-      (m.telepules ? '<p style="color:#56706b;margin:2px 0 10px">📍 ' + e(m.telepules) + '</p>' : '') +
+      (m.telepules ? '<p style="color:var(--ehalv,#56706b);margin:2px 0 10px">📍 ' + e(m.telepules) + '</p>' : '') +
       (m.leiras ? '<p>' + bek(m.leiras) + '</p>' : '') +
       '<p>' + (m.web ? '<a style="' + gomb2 + '" href="' + e(m.web) + '" target="_blank" rel="noopener">🌐 Weboldal</a>' : '') +
       (m.facebook ? '<a style="' + gomb2 + '" href="' + e(m.facebook) + '" target="_blank" rel="noopener">📘 Facebook</a>' : '') +
       '</p>' +
-      (m.adoszam ? '<div style="background:#fff4e5;border-left:5px solid #F5B83D;border-radius:12px;padding:12px 16px;margin:14px 0">' +
+      (m.adoszam ? '<div style="background:var(--esarga,#fff4e5);border-left:5px solid #F5B83D;border-radius:12px;padding:12px 16px;margin:14px 0">' +
         '🧾 <b>Adó 1%: ' + e(m.adoszam) + '</b><br>A személyi jövedelemadód 1%-át ingyen felajánlhatod nekik – minden év május ' +
         '20-ig, az SZJA-bevallásban (eSZJA). Neked nem kerül semmibe.</div>' : '') +
       celHtml(m.cel) +
-      '<p style="font-size:13px;color:#56706b">A Mancs&amp;Bajusz nem gyűjt és nem kezel adományt.' +
+      '<p style="font-size:13px;color:var(--ehalv,#56706b)">A Mancs&amp;Bajusz nem gyűjt és nem kezel adományt.' +
       (m.cel ? ' A közös cél támogatását a Mancs&amp;Bajusz a saját nevében utalja.' : '') + '</p>';
   }
 
   function menhelyKartya(m, ut) {
-    return '<a href="' + ut + '" style="display:flex;gap:16px;align-items:center;background:#D6EDE8;border-radius:22px;padding:16px 20px;' +
-      'text-decoration:none;color:#1d2b28;max-width:820px;margin:0 auto">' +
+    return '<a href="' + ut + '" style="display:flex;gap:16px;align-items:center;background:var(--emenh,#D6EDE8);border-radius:22px;padding:16px 20px;' +
+      'text-decoration:none;color:var(--eszoveg,#1d2b28);max-width:820px;margin:0 auto">' +
       (m.kep ? kep(m.kep, 'width:96px;height:96px;object-fit:cover;border-radius:16px;flex:none')
         : '<span style="font-size:44px">🏠</span>') +
-      '<span><span style="font-size:12px;font-weight:800;letter-spacing:1px;color:#17695C">A HÓNAP MENHELYE</span><br>' +
-      '<b style="font-size:20px;color:#0F4F45">' + e(m.nev) + (m.telepules ? ' · ' + e(m.telepules) : '') + '</b><br>' +
+      '<span><span style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--ecim,#17695C)">A HÓNAP MENHELYE</span><br>' +
+      '<b style="font-size:20px;color:var(--ecim,#0F4F45)">' + e(m.nev) + (m.telepules ? ' · ' + e(m.telepules) : '') + '</b><br>' +
       (m.cel ? '🎯 ' + ezres(m.cel.allas) + ' / ' + ezres(m.cel.ertek) + ' ' + e(m.cel.egyseg) + ' – '
-        : '') + '<span style="color:#17695C;font-weight:700">Ismerd meg őket →</span></span></a>';
+        : '') + '<span style="color:var(--ecim,#17695C);font-weight:700">Ismerd meg őket →</span></span></a>';
   }
 
   function partnerek(l) {
     // (egy-két partnernél se nyúljon szét; a kép – gyakran szöveges banner – teljes egészében látszik)
     return '<div style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center">' + l.map(function (p) {
-      return '<div style="flex:1 1 300px;max-width:440px;background:#FFF8EC;border-radius:22px;overflow:hidden;color:#4A3A26">' +
+      return '<div style="flex:1 1 300px;max-width:440px;background:var(--ek,#FFF8EC);border-radius:22px;overflow:hidden;color:var(--eks,#4A3A26)">' +
         kep(p.kep, 'width:100%;height:auto;display:block') +
-        '<div style="padding:18px 20px"><b style="font-size:19px;color:#17695C">' + e(p.partner) + '</b>' +
+        '<div style="padding:18px 20px"><b style="font-size:19px;color:var(--ecim,#17695C)">' + e(p.partner) + '</b>' +
         '<p style="margin:4px 0 8px;font-weight:700">' + e(p.ajanlat) + '</p>' +
         (p.leiras ? '<p style="font-size:15px;margin:0 0 8px">' + bek(p.leiras.length > 220 ? p.leiras.slice(0, 220) + '…' : p.leiras) + '</p>' : '') +
         '<p style="font-size:14px;margin:6px 0">🎟️ A kedvezménykód a Mancs&amp;Bajusz appban' + (p.premium ? ' (Prémiummal)' : '') + '.</p>' +
@@ -80,6 +80,9 @@
   }
 
   fetch(URL).then(function (r) { return r.json(); }).then(function (d) {
+    // a felső menü pontjai is csak akkor, ha van mit mutatni
+    var nm = document.getElementById('nav-menhely'); if (nm && d.menhely) nm.hidden = false;
+    var np = document.getElementById('nav-partnereink'); if (np && d.partnerek && d.partnerek.length) np.hidden = false;
     var k = document.getElementById('menhely-kartya');
     if (k && d.menhely) {
       k.querySelector('[data-tartalom]').innerHTML = menhelyKartya(d.menhely, k.getAttribute('data-ut') || 'menhely/index.html');
