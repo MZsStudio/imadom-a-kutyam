@@ -1,4 +1,4 @@
-// 🌐 Élő adatok a weboldalon (dec. 28., Zsolt): „A hónap menhelye” és a webshop-partnerek – amit a moderátor az appban
+// 🌐 Élő adatok a weboldalon (dec. 28., Zsolt): „A hónap menhelye”, a webshop-partnerek és (dec. 30.) a közelgő események – amit a moderátor az appban
 // beállít, magától megjelenik. Forrás: a felhő weboldalAdatok végpontja (functions/index.js) – csak nyilvános mezők,
 // kuponkód SOHA. Ha nincs mit mutatni (vagy nincs internet), a részek rejtve maradnak.
 (function () {
@@ -79,7 +79,36 @@
       '<a style="' + gomb + '" href="' + APPLE + '" target="_blank" rel="noopener">🍎 App Store</a></p>';
   }
 
+  // 📅 dec. 30.: a közelgő kutyás események (csak a település – a pontos helyszín az appban)
+  function esemenyKartya(x) {
+    var reszek = [x.fajta ? '🐶 csak ' + e(x.fajta.toLowerCase()) : '🐾 bárki jöhet', e(x.db) + ' / ' + e(x.letszam) + ' kutya'];
+    if (x.fizetos) reszek.push('💰 ' + e(x.fizetos));
+    return '<div style="flex:1 1 300px;max-width:420px;background:var(--efel,#f3f8f6);border-radius:20px;padding:16px 20px;color:var(--eszoveg,#1d2b28)">' +
+      '<span style="font-size:13px;font-weight:800;color:var(--ecim,#17695C)">📅 ' + e(x.ido) + '</span><br>' +
+      '<b style="font-size:19px;color:var(--ecim,#0F4F45)">' + e(x.cim) + '</b><br>' +
+      '<span>📍 ' + e(x.telepules) + ' · ' + reszek.join(' · ') + '</span><br>' +
+      '<span style="font-size:14px">Szervező: ' + e(x.szervezoNev) + (x.partner ? ' 🤝' : '') + '</span>' +
+      (x.leiras ? '<p style="font-size:14.5px;margin:8px 0 0">' + bek(x.leiras.length > 200 ? x.leiras.slice(0, 200) + '…' : x.leiras) + '</p>' : '') +
+      '</div>';
+  }
+  function esemenyLista(l, max) {
+    return '<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center">' + l.slice(0, max).map(esemenyKartya).join('') + '</div>' +
+      '<p style="text-align:center;margin-top:14px">A pontos helyszín és a jelentkezés az appban: Közösség → 🐕 Találkozók → 📅 Események.<br>' +
+      '<a style="' + gomb + '" href="' + PLAY + '" target="_blank" rel="noopener">▶ Google Play</a>' +
+      '<a style="' + gomb + '" href="' + APPLE + '" target="_blank" rel="noopener">🍎 App Store</a></p>';
+  }
+
   fetch(URL).then(function (r) { return r.json(); }).then(function (d) {
+    var es = d.esemenyek || [];
+    var ne = document.getElementById('nav-esemenyek'); if (ne && es.length) ne.hidden = false;
+    var ed = document.getElementById('esemenyek-doboz');
+    if (ed && es.length) {
+      ed.querySelector('[data-tartalom]').innerHTML = esemenyLista(es, 3) +
+        (es.length > 3 ? '<p style="text-align:center"><a href="esemenyek/index.html" style="font-weight:800;color:var(--ecim,#17695C)">Mind a ' + es.length + ' esemény →</a></p>' : '');
+      ed.hidden = false;
+    }
+    var eo = document.getElementById('esemenyek-oldal');
+    if (eo) eo.innerHTML = es.length ? esemenyLista(es, 30) : '<p>Most nincs kiírt esemény. Szervezz egyet az appban – Közösség → 🐕 Találkozók → 📅 Események!</p>';
     // a felső menü pontjai is csak akkor, ha van mit mutatni
     var nm = document.getElementById('nav-menhely'); if (nm && d.menhely) nm.hidden = false;
     var np = document.getElementById('nav-partnereink'); if (np && d.partnerek && d.partnerek.length) np.hidden = false;
@@ -96,6 +125,8 @@
     var o = document.getElementById('menhely-oldal');
     if (o) o.innerHTML = menhelyOldal(d.menhely);
   }).catch(function () {
+    var eo = document.getElementById('esemenyek-oldal');
+    if (eo) eo.innerHTML = '<p>Most nem sikerült betölteni. Próbáld újra kicsit később!</p>';
     var o = document.getElementById('menhely-oldal');
     if (o) o.innerHTML = '<p>Most nem sikerült betölteni. Próbáld újra kicsit később!</p>';
   });
